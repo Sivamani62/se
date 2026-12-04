@@ -1,0 +1,14 @@
+$ grep -ohE '([A-Za-z0-9-]+\.)*target\.se-lab\.test' osint/status.html osint/config.php.bak osint/dashboard.json osint/git-config.txt osint/sitemap.xml | sort -u | nl
+     1  db-internal.target.se-lab.test
+     2  gitlab.target.se-lab.test
+     3  grafana.target.se-lab.test
+     4  mail.target.se-lab.test
+     5  portal-admin.target.se-lab.test
+     6  portal.target.se-lab.test
+     7  target.se-lab.test
+     8  vpn.target.se-lab.test
+     9  wiki.target.se-lab.test
+
+$ echo '===== decoded base64 debug token ====='; grep -oP 'debug-token\(base64\): \K[A-Za-z0-9+/=]+' osint/status.html | base64 -d; echo
+===== decoded base64 debug token =====
+nharper-adm:grafana-admin-debug-2026-09

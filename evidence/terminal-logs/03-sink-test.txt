@@ -1,0 +1,6 @@
+[+] SMTP relay : 127.0.0.1:1025 (loopback only)
+[+] From       : sink-test@target.se-lab.test
+[+] To         : lab.inbox@target.se-lab.test
+[+] Subject    : [LAB SIMULATION] Day 2 mail-sink test - sealed environment proof
+[+] MailHog total before=0 after=1
+[+] PASS: the sink captured the message; it never left 127.0.0.1

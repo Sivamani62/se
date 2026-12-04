@@ -1,0 +1,23 @@
+title: "Ubuntu — bash — Day 2 acceptance check"
+
+lines:
+  - {t: "dsivamani@lab:~/social_engg_project_STUDENT$ clear", c: prompt}
+  - {t: "dsivamani@lab:~/social_engg_project_STUDENT$ bash evidence/validate_day2.sh", c: prompt}
+  - {t: "== Day 2 sealed-lab validation ==", c: dim}
+  - {t: "  [PASS] meridian-target Up on 127.0.0.1:8081", c: ok}
+  - {t: "  [PASS] target returns HTTP 200", c: ok}
+  - {t: "  [PASS] infra/docker-compose.yml: every port on 127.0.0.1, no 0.0.0.0", c: ok}
+  - {t: "  [PASS] se-mailhog Up", c: ok}
+  - {t: "  [PASS] se-gophish Up", c: ok}
+  - {t: "  [PASS] zero wildcard bindings across all containers", c: ok}
+  - {t: "  [PASS] private credentials file exists", c: ok}
+  - {t: "  [PASS] credentials file mode 600", c: ok}
+  - {t: "  [PASS] MailHog captured 1 sink-test message(s)", c: ok}
+  - {t: "  [PASS] evidence/day-2/day2-01-compose-file.png present", c: ok}
+  - {t: "  [PASS] evidence/day-2/day2-02-compose-ps.png present", c: ok}
+  - {t: "  [PASS] evidence/day-2/day2-03-gophish-dashboard.png present", c: ok}
+  - {t: "  [PASS] evidence/day-2/day2-04-mailhog-sink.png present", c: ok}
+  - {t: ""}
+  - {t: "RESULT: 13 passed, 0 failed", c: highlight}
+  - {t: "Day 2 COMPLETE", c: ok}
+  - {t: "dsivamani@lab:~/social_engg_project_STUDENT$ ", c: prompt}

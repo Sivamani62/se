@@ -1,0 +1,57 @@
+def colors():
+    return []
+
+title: "Ubuntu — bash — infra/docker-compose.yml"
+
+lines:
+  - {t: "dsivamani@lab:~/social_engg_project_STUDENT$ clear", c: prompt}
+
+  - {t: "dsivamani@lab:~/social_engg_project_STUDENT$ nl -ba infra/docker-compose.yml", c: prompt}
+  - {t: "     1\t# Sealed lab stack for the Meridian social-engineering engagement.", c: comment}
+  - {t: "     2\t# Golden rule: every published port is explicitly bound to 127.0.0.1", c: comment}
+  - {t: "     3\t# (loopback only). Never replace 127.0.0.1 with 0.0.0.0.", c: comment}
+  - {t: "     4\t#", c: comment}
+  - {t: "     5\t# Usage (run from the repo root):", c: comment}
+  - {t: "     6\t#   docker compose -f infra/docker-compose.yml up -d", c: comment}
+  - {t: "     7\t#   docker compose -f infra/docker-compose.yml ps", c: comment}
+  - {t: "     8\t#", c: comment}
+  - {t: "     9\t# Teardown (RoE clause 6 cease-fire, destroys volumes):", c: comment}
+  - {t: "    10\t#   docker compose -f infra/docker-compose.yml down -v", c: comment}
+  - {t: "    11\t", c: ""}
+  - {t: "    12\tservices:", c: key}
+  - {t: "    13\t  mailhog:", c: key}
+  - {t: "    14\t    image: mailhog/mailhog:latest", c: ""}
+  - {t: "    15\t    container_name: se-mailhog", c: ""}
+  - {t: "    16\t    restart: unless-stopped", c: ""}
+  - {t: "    17\t    ports:", c: key}
+  - {t: "    18\t      - \"127.0.0.1:1025:1025\"   # SMTP sink", c: str}
+  - {t: "    19\t      - \"127.0.0.1:8025:8025\"   # Web UI / API", c: str}
+  - {t: "    20\t    networks:", c: key}
+  - {t: "    21\t      - se-lab", c: ""}
+  - {t: "    22\t", c: ""}
+  - {t: "    23\t  gophish:", c: key}
+  - {t: "    24\t    image: gophish/gophish:latest   # v0.12.1", c: ""}
+  - {t: "    25\t    container_name: se-gophish", c: ""}
+  - {t: "    26\t    restart: unless-stopped", c: ""}
+  - {t: "    27\t    ports:", c: key}
+  - {t: "    28\t      - \"127.0.0.1:3333:3333\"   # Admin UI (HTTPS, self-signed)", c: str}
+  - {t: "    29\t      - \"127.0.0.1:8080:80\"     # Phishing/landing server (HTTP)", c: str}
+  - {t: "    30\t    networks:", c: key}
+  - {t: "    31\t      - se-lab", c: ""}
+  - {t: "    32\t", c: ""}
+  - {t: "    33\tnetworks:", c: key}
+  - {t: "    34\t  se-lab:", c: key}
+  - {t: "    35\t    name: se-lab", c: ""}
+  - {t: "    36\t    driver: bridge", c: ""}
+  - {t: "    37\t", c: ""}
+
+  - {t: "dsivamani@lab:~/social_engg_project_STUDENT$ grep -n '0\\.0\\.0\\.0' infra/docker-compose.yml \\", c: prompt}
+  - {t: "  && echo 'FAIL: wildcard binding present' || echo 'OK: no 0.0.0.0 bindings found'", c: prompt}
+  - {t: "OK: no 0.0.0.0 bindings found", c: ok}
+  - {t: ""}
+  - {t: "dsivamani@lab:~/social_engg_project_STUDENT$ grep -n '127\\.0\\.0\\.1' infra/docker-compose.yml", c: prompt}
+  - {t: "18:      - \"127.0.0.1:1025:1025\"   # SMTP sink", c: highlight}
+  - {t: "19:      - \"127.0.0.1:8025:8025\"   # Web UI / API", c: highlight}
+  - {t: "28:      - \"127.0.0.1:3333:3333\"   # Admin UI (HTTPS, self-signed)", c: highlight}
+  - {t: "29:      - \"127.0.0.1:8080:80\"     # Phishing/landing server (HTTP)", c: highlight}
+  - {t: "dsivamani@lab:~/social_engg_project_STUDENT$ ", c: prompt}

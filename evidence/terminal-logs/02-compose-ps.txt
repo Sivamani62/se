@@ -1,0 +1,13 @@
+$ docker compose -f infra/docker-compose.yml ps
+NAME         IMAGE                    COMMAND             SERVICE   CREATED         STATUS         PORTS
+se-gophish   gophish/gophish:latest   "./docker/run.sh"   gophish   2 minutes ago   Up 2 minutes   8080/tcp, 127.0.0.1:3333->3333/tcp, 8443/tcp, 127.0.0.1:8080->80/tcp
+se-mailhog   mailhog/mailhog:latest   "MailHog"           mailhog   2 minutes ago   Up 2 minutes   127.0.0.1:1025->1025/tcp, 127.0.0.1:8025->8025/tcp
+
+$ docker ps --format "table {{.Names}}\t{{.Status}}\t{{.Ports}}" --filter name=meridian-target --filter name=se-
+NAMES             STATUS                   PORTS
+se-gophish        Up 2 minutes             8080/tcp, 127.0.0.1:3333->3333/tcp, 8443/tcp, 127.0.0.1:8080->80/tcp
+se-mailhog        Up 2 minutes             127.0.0.1:1025->1025/tcp, 127.0.0.1:8025->8025/tcp
+meridian-target   Up 2 minutes (healthy)   127.0.0.1:8081->80/tcp
+
+$ docker ps --format "{{.Ports}}" | grep -c "0.0.0.0"
+0

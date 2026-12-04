@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<title>Legacy Admin Portal, Meridian</title>
+<link rel="stylesheet" href="/css/style.css"></head>
+<body>
+<h1>Legacy Admin Portal</h1>
+<p class="stale"><strong>Deprecated.</strong> Please use
+<code>portal.target.se-lab.test</code> for all new work.</p>
+
+<form method="POST" action="/portal-admin/login" autocomplete="off">
+  <label>Username: <input name="user" required></label><br><br>
+  <label>Password: <input type="password" name="pass" required></label><br><br>
+  <button type="submit">Sign In</button>
+</form>
+
+<!-- CANARY: any POST to /portal-admin/login is logged by the security team.
+     Do not submit credentials here. This form exists only so unauth scans
+     against this deprecated endpoint are recorded. See runbook RB-SEC-014. -->
+</body></html>

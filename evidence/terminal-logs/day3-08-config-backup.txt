@@ -1,0 +1,30 @@
+$ cat osint/config.php.bak
+<?php
+/* meridian-portal config, backed up 2024-11-03 by nharper-adm during migration. */
+$config = [
+  'app_name' => 'meridian-portal',
+  'app_version' => '2.3.0',
+  'db' => [
+    'host' => 'db-internal.target.se-lab.test',
+    'port' => 5432,
+    'user' => 'portal_app',
+    'password' => 'M3rid1@n-Portal-2024!',
+    'name' => 'portal_prod',
+  ],
+  'okta' => [
+    'issuer' => 'https://target.okta.example/oauth2/default',
+    'client_id' => 'okta-client-XXXX-REDACTED-XXXX',
+    'client_secret' => 'REDACTED-USE-VAULT',
+  ],
+  'admin_users' => [
+    // sha1(password) - legacy, migrate to Okta ASAP
+    'nharper-adm' => '5baa61e4c9b93f3f0682250b6cf8331b7ee68fd8',  // password: password (yes, really)
+    'svc-ci'      => 'b1b3773a05c0ed0176787a4f1574ff0075f7521e',  // password: qwerty
+  ],
+  'notify' => [
+    'ops_email' => 'ops-alerts@target.se-lab.test',
+    'security_email' => 'security@target.se-lab.test',
+  ],
+];
+// TODO(nharper): rotate all sha1 admin passwords after Okta migration completes.
+// TODO(msilva): the backup at /var/backups/inventory-2024-q1.sql still contains PII, please delete.

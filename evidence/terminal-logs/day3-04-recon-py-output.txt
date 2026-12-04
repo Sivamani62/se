@@ -1,0 +1,79 @@
+$ cd ~/se-engagement/osint && ~/se-engagement/.venv/bin/python recon.py
+[+] Meridian OSINT automation complete
+[+] Naming convention inferred : first.last@target.se-lab.test
+[+] Named targets               : 5
+[+] Excluded role inboxes       : 3
+[+] Excluded stale ex-employee  : 1
+[+] JSON written                : /home/dsivamani/se-engagement/osint/targets.json
+
+$ cat ~/se-engagement/osint/targets.json
+{
+  "generated_at": "2026-12-04T06:41:15+00:00",
+  "source": "http://127.0.0.1:8081",
+  "naming_convention": "first.last@target.se-lab.test",
+  "targets": [
+    {
+      "name": "Priya Nair",
+      "role": "Finance Lead",
+      "email": "priya.nair@target.se-lab.test",
+      "source": "team.html",
+      "notes": "Reports to CFO. Approves vendor invoice changes."
+    },
+    {
+      "name": "Omar Reyes",
+      "role": "IT Administrator",
+      "email": "omar.reyes@target.se-lab.test",
+      "source": "team.html",
+      "notes": "Owns Okta admin console, VPN gateway."
+    },
+    {
+      "name": "Lena Fisher",
+      "role": "HR Manager",
+      "email": "lena.fisher@target.se-lab.test",
+      "source": "team.html",
+      "notes": "Handles onboarding, benefits enrollment."
+    },
+    {
+      "name": "Kwame Osei",
+      "role": "Software Engineer",
+      "email": "kwame.osei@target.se-lab.test",
+      "source": "team.html",
+      "notes": "Maintains the customer-facing API."
+    },
+    {
+      "name": "Dana Brooks",
+      "role": "Sales",
+      "email": "dana.brooks@target.se-lab.test",
+      "source": "team.html",
+      "notes": "West-coast accounts, direct-to-consumer."
+    }
+  ],
+  "excluded": [
+    {
+      "email": "hello@target.se-lab.test",
+      "reason": "Role inbox, not a named person",
+      "source": "index.html"
+    },
+    {
+      "email": "press@target.se-lab.test",
+      "reason": "Role inbox, not a named person",
+      "source": "index.html"
+    },
+    {
+      "email": "careers@target.se-lab.test",
+      "reason": "Role inbox, not a named person",
+      "source": "index.html"
+    },
+    {
+      "email": "rohan.vance@target.se-lab.test",
+      "reason": "Stale ex-employee (left the company in 2022; mailbox unmonitored)",
+      "source": "team.html"
+    }
+  ],
+  "counts": {
+    "targets": 5,
+    "excluded": 4,
+    "role_inboxes": 3,
+    "stale_ex_employees": 1
+  }
+}

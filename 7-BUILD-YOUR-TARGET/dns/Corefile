@@ -1,0 +1,7 @@
+target.se-lab.test:5354 {
+    file /etc/coredns/db.target.se-lab.test
+    transfer {
+        to *          # DELIBERATE misconfig: allows zone transfer (AXFR) -> a real finding
+    }
+    log
+}

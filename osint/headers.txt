@@ -1,0 +1,17 @@
+HTTP/1.1 200 OK
+Server: nginx
+Date: Fri, 04 Dec 2026 06:33:03 GMT
+Content-Type: text/html; charset=utf-8
+Content-Length: 1405
+Last-Modified: Wed, 02 Dec 2026 20:20:29 GMT
+Connection: keep-alive
+ETag: "6b107d8d-57d"
+X-Powered-By: PHP/7.4.29
+X-App: Meridian-Portal/2.3.1
+X-Backend: okta-sso; m365; postgres-14
+X-Build-Pipeline: gitlab-runner #4287
+X-Content-Author: svc-ci@gitlab.target.se-lab.test
+X-Environment: prod
+Vary: Accept-Encoding, X-Debug-Token
+Accept-Ranges: bytes
+

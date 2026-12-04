@@ -1,0 +1,10 @@
+User-agent: *
+Disallow: /portal-admin/
+Disallow: /assets/quarterly-report.pdf
+Disallow: /config.php.bak
+Disallow: /deploy/
+Disallow: /monitoring/
+Disallow: /careers/apply-legacy.html
+Allow: /
+
+Sitemap: http://target.se-lab.test/sitemap.xml

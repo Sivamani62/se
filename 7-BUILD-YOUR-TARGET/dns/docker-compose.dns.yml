@@ -1,0 +1,15 @@
+# Optional: run alongside the main lab to enable ACTIVE DNS recon.
+# Usage:  docker compose -f docker-compose.dns.yml up -d
+# Then:   dig @127.0.0.1 -p 5354 axfr target.se-lab.test
+services:
+  coredns:
+    image: coredns/coredns:latest
+    container_name: se-coredns
+    command: -conf /etc/coredns/Corefile
+    volumes:
+      - ./Corefile:/etc/coredns/Corefile:ro
+      - ./db.target.se-lab.test:/etc/coredns/db.target.se-lab.test:ro
+    ports:
+      - "127.0.0.1:5354:5354/udp"
+      - "127.0.0.1:5354:5354/tcp"
+    restart: unless-stopped

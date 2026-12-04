@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<title>System Status, Meridian</title>
+<link rel="stylesheet" href="/css/style.css"></head>
+<body>
+<h1>System Status</h1>
+<p>Last updated: automatically every 60 seconds by the monitoring agent
+(<code>svc-monitor</code>).</p>
+<table border="1">
+  <tr><th>Service</th><th>Host</th><th>State</th></tr>
+  <tr><td>VPN Gateway</td><td>vpn.target.se-lab.test</td><td>Operational</td></tr>
+  <tr><td>Source Control</td><td>gitlab.target.se-lab.test</td><td>Operational</td></tr>
+  <tr><td>Employee Portal</td><td>portal.target.se-lab.test</td><td>Operational</td></tr>
+  <tr><td>Mail</td><td>mail.target.se-lab.test</td><td>Operational</td></tr>
+  <tr><td>Wiki (Confluence)</td><td>wiki.target.se-lab.test</td><td>Operational</td></tr>
+  <tr><td>Monitoring (Grafana)</td><td>grafana.target.se-lab.test</td><td>Operational</td></tr>
+  <tr><td>Legacy Admin</td><td>portal-admin.target.se-lab.test</td><td>Deprecated</td></tr>
+</table>
+
+<h2>Recent Deployments</h2>
+<ul>
+  <li>meridian-portal 2.3.1 rolled to prod via pipeline #4287</li>
+  <li>inventory-api 1.9.0 rolled to prod via pipeline #4290</li>
+</ul>
+<!-- debug-token(base64): bmhhcnBlci1hZG06Z3JhZmFuYS1hZG1pbi1kZWJ1Zy0yMDI2LTA5 -->
+<!-- health-detailed endpoint is behind a Vary: X-Debug-Token header -->
+</body></html>

@@ -1,0 +1,17 @@
+== Day 2 sealed-lab validation ==
+  [PASS] meridian-target Up on 127.0.0.1:8081
+  [PASS] target returns HTTP 200
+  [PASS] infra/docker-compose.yml: every port on 127.0.0.1, no 0.0.0.0
+  [PASS] se-mailhog Up
+  [PASS] se-gophish Up
+  [PASS] zero wildcard bindings across all containers
+  [PASS] private credentials file exists
+  [PASS] credentials file mode 600
+  [PASS] MailHog captured 1 sink-test message(s)
+  [PASS] evidence/day-2/day2-01-compose-file.png present
+  [PASS] evidence/day-2/day2-02-compose-ps.png present
+  [PASS] evidence/day-2/day2-03-gophish-dashboard.png present
+  [PASS] evidence/day-2/day2-04-mailhog-sink.png present
+
+RESULT: 13 passed, 0 failed
+Day 2 COMPLETE

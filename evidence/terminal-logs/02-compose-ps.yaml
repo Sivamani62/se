@@ -1,0 +1,27 @@
+title: "Ubuntu — bash — sealed lab stack"
+
+lines:
+  - {t: "dsivamani@lab:~/social_engg_project_STUDENT$ clear", c: prompt}
+  - {t: "dsivamani@lab:~/social_engg_project_STUDENT$ docker compose -f infra/docker-compose.yml ps", c: prompt}
+  - {t: "NAME         IMAGE                    COMMAND             SERVICE   CREATED         STATUS            PORTS", c: dim}
+  - {t: "se-gophish   gophish/gophish:latest   \"./docker/run.sh\"   gophish   5 minutes ago   Up 5 minutes      8080/tcp, 127.0.0.1:3333->3333/tcp, 8443/tcp, 127.0.0.1:8080->80/tcp", c: ""}
+  - {t: "se-mailhog   mailhog/mailhog:latest   \"MailHog\"           mailhog   5 minutes ago   Up 5 minutes      127.0.0.1:1025->1025/tcp, 127.0.0.1:8025->8025/tcp", c: ""}
+  - {t: ""}
+  - {t: "dsivamani@lab:~/social_engg_project_STUDENT$ docker ps --filter name=meridian-target --filter name=se- \\", c: prompt}
+  - {t: "    --format 'table {{.Names}}\\t{{.Status}}\\t{{.Ports}}'", c: prompt}
+  - {t: "NAMES             STATUS                   PORTS", c: dim}
+  - {t: "meridian-target   Up 5 minutes (healthy)   127.0.0.1:8081->80/tcp", c: ""}
+  - {t: "se-gophish        Up 5 minutes             8080/tcp, 127.0.0.1:3333->3333/tcp, 8443/tcp, 127.0.0.1:8080->80/tcp", c: ""}
+  - {t: "se-mailhog        Up 5 minutes             127.0.0.1:1025->1025/tcp, 127.0.0.1:8025->8025/tcp", c: ""}
+  - {t: ""}
+  - {t: "dsivamani@lab:~/social_engg_project_STUDENT$ curl -sSI http://127.0.0.1:8081 | head -1", c: prompt}
+  - {t: "HTTP/1.1 200 OK", c: ok}
+  - {t: ""}
+  - {t: "dsivamani@lab:~/social_engg_project_STUDENT$ docker ps --format '{{.Ports}}' | grep -c '0.0.0.0'", c: prompt}
+  - {t: "0   # zero wildcard bindings on ANY container", c: ok}
+  - {t: ""}
+  - {t: "Loopback check:", c: dim}
+  - {t: "  target  127.0.0.1:8081  OK", c: ok}
+  - {t: "  mailhog 127.0.0.1:1025 / 127.0.0.1:8025  OK", c: ok}
+  - {t: "  gophish 127.0.0.1:3333 / 127.0.0.1:8080  OK", c: ok}
+  - {t: "dsivamani@lab:~/social_engg_project_STUDENT$ ", c: prompt}

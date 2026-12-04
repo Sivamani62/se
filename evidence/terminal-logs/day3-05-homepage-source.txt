@@ -1,0 +1,5 @@
+$ grep -nE 'name="(generator|author)"|<!-- (TODO|BUILD)' osint/index-source.html
+2:<meta name="generator" content="Meridian-CMS 4.2.1">
+3:<meta name="author" content="C. Ellis, Web Team">
+36:<!-- TODO(dev): portal login moved to portal.target.se-lab.test, remove old /portal-admin/ path -->
+37:<!-- BUILD: pipeline=meridian-web-main / commit=a3f9d21 / built-by=svc-ci -->

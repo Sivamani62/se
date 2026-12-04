@@ -1,0 +1,23 @@
+$ exiftool -Title -Author -Creator -Producer -LastModifiedBy -Company osint/report.pdf
+Title                           : Meridian Q2 Financial Summary
+Author                          : Nadia Harper
+Creator                         : Meridian Payroll Export v3.2 (user: nharper-adm)
+Producer                        : gitlab-runner build agent, svc-ci@gitlab.target.se-lab.test
+Company                         : Meridian Outfitters
+
+$ exiftool -Title -Author -Creator -Producer -LastModifiedBy -Company osint/documents/jd-sre.pdf osint/documents/jd-finance-analyst.pdf
+======== osint/documents/jd-sre.pdf
+Title                           : Meridian SRE Job Description v2
+Author                          : Nadia Harper
+Creator                         : Microsoft Word for Microsoft 365 MSO (16.0.17328.20124) 64-bit
+Producer                        : Microsoft Office Word
+Last Modified By                : msilva (Maria Silva)
+Company                         : Meridian Outfitters
+======== osint/documents/jd-finance-analyst.pdf
+Title                           : Finance Analyst JD
+Author                          : Lena Fisher
+Creator                         : Microsoft Word for Microsoft 365 MSO (16.0.17328.20124) 64-bit
+Producer                        : Microsoft Office Word
+Last Modified By                : lfisher
+Company                         : Meridian Outfitters
+    2 image files read

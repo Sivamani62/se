@@ -1,0 +1,6 @@
+0000000000000000000000000000000000000000 e5a1c72b8d3e4f5a6b7c8d9e1f2a3b4c5d6e7f8 nharper-adm <nharper@target.se-lab.test> 1706284800 +0000	commit (initial): initial commit
+e5a1c72b8d3e4f5a6b7c8d9e1f2a3b4c5d6e7f8 c9d4e8f2a1b3c5d7e9f1a2b3c4d5e6f7a8b9c0d nharper-adm <nharper@target.se-lab.test> 1708704000 +0000	commit: refactor auth to use okta jwt claims directly
+c9d4e8f2a1b3c5d7e9f1a2b3c4d5e6f7a8b9c0d f3a7d1e2b8c4d6e9f1a3b5c7d9e2f4a6b8c1d3e kosei <kwame.osei@target.se-lab.test> 1712102400 +0000	commit: add /api/v2/internal/employees endpoint (finance dashboard needs it)
+f3a7d1e2b8c4d6e9f1a3b5c7d9e2f4a6b8c1d3e 5b9e2f7c1a4d6b8e3f5c7a9b1d3e5f7a9c1b3d5 nharper-adm <nharper@target.se-lab.test> 1716508800 +0000	commit: HOTFIX: remove hardcoded backup path /var/backups/inventory-2024-q1.sql from config
+5b9e2f7c1a4d6b8e3f5c7a9b1d3e5f7a9c1b3d5 8f1c3a5d7e9b2f4c6a8e1d3b5f7a9c2e4b6d8f1 msilva <maria.silva@target.se-lab.test> 1719014400 +0000	commit: add health-detailed endpoint (gated behind X-Debug-Token header)
+8f1c3a5d7e9b2f4c6a8e1d3b5f7a9c2e4b6d8f1 a3f9d21b6c1e4f882a6d5c7e91b3f2ad48e6c1d2 svc-ci <svc-ci@gitlab.target.se-lab.test> 1727376000 +0000	commit: chore(ci): bump build image, redeploy pipeline #4287

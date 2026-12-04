@@ -1,0 +1,27 @@
+title: "Ubuntu — bash — MailHog sink test (Phase 2.5)"
+
+lines:
+  - {t: "dsivamani@lab:~/social_engg_project_STUDENT$ clear", c: prompt}
+  - {t: "dsivamani@lab:~/social_engg_project_STUDENT$ python3 evidence/sink_test.py", c: prompt}
+  - {t: "[+] SMTP relay : 127.0.0.1:1025 (loopback only)", c: ""}
+  - {t: "[+] From       : sink-test@target.se-lab.test", c: ""}
+  - {t: "[+] To         : lab.inbox@target.se-lab.test", c: ""}
+  - {t: "[+] Subject    : [LAB SIMULATION] Day 2 mail-sink test - sealed environment proof", c: ""}
+  - {t: "[+] MailHog total before=0 after=1", c: ""}
+  - {t: "[+] PASS: the sink captured the message; it never left 127.0.0.1", c: ok}
+  - {t: ""}
+  - {t: "dsivamani@lab:~/social_engg_project_STUDENT$ curl -s http://127.0.0.1:8025/api/v2/messages \\", c: prompt}
+  - {t: "    | jq -r '.total, (.items[0].Content.Headers.Subject[0])'", c: prompt}
+  - {t: "1", c: ok}
+  - {t: "[LAB SIMULATION] Day 2 mail-sink test - sealed environment proof", c: ok}
+  - {t: ""}
+  - {t: "dsivamani@lab:~/social_engg_project_STUDENT$ docker ps --format '{{.Names}}  {{.Ports}}'", c: prompt}
+  - {t: "se-gophish       8080/tcp, 127.0.0.1:3333->3333/tcp, 8443/tcp, 127.0.0.1:8080->80/tcp", c: ""}
+  - {t: "se-mailhog       127.0.0.1:1025->1025/tcp, 127.0.0.1:8025->8025/tcp", c: ""}
+  - {t: "meridian-target  127.0.0.1:8081->80/tcp", c: ""}
+  - {t: ""}
+  - {t: "dsivamani@lab:~/social_engg_project_STUDENT$ docker ps --format '{{.Ports}}' | grep -c '0.0.0.0'", c: prompt}
+  - {t: "0   # no container is exposed beyond loopback", c: ok}
+  - {t: ""}
+  - {t: "Safety net proven: 100% of outbound SMTP is captured by MailHog.", c: dim}
+  - {t: "dsivamani@lab:~/social_engg_project_STUDENT$ ", c: prompt}

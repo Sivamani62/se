@@ -1,0 +1,50 @@
+$ python3 -m json.tool osint/dashboard.json
+{
+    "dashboard": "svc-monitor/overview",
+    "generated_at": "2026-09-15T14:22:11Z",
+    "generated_by": "svc-monitor@grafana.target.se-lab.test",
+    "recent_logins": [
+        {
+            "ts": "2026-09-15T14:19:03Z",
+            "user": "nharper-adm",
+            "src_ip": "10.11.4.17",
+            "app": "okta-admin"
+        },
+        {
+            "ts": "2026-09-15T14:15:41Z",
+            "user": "priya.nair@target.se-lab.test",
+            "src_ip": "10.11.6.203",
+            "app": "finance-portal"
+        },
+        {
+            "ts": "2026-09-15T14:12:07Z",
+            "user": "svc-ci",
+            "src_ip": "10.11.9.5",
+            "app": "gitlab-runner"
+        },
+        {
+            "ts": "2026-09-15T14:04:22Z",
+            "user": "omar.reyes@target.se-lab.test",
+            "src_ip": "10.11.4.42",
+            "app": "vpn-gateway"
+        },
+        {
+            "ts": "2026-09-15T13:58:19Z",
+            "user": "maria.silva@target.se-lab.test",
+            "src_ip": "10.11.6.14",
+            "app": "grafana"
+        }
+    ],
+    "network_segments": {
+        "10.11.4.0/24": "admin-lan",
+        "10.11.6.0/24": "corporate-lan",
+        "10.11.9.0/24": "ci-lan",
+        "10.11.12.0/24": "dmz"
+    },
+    "alert_recipients": [
+        "ops-alerts@target.se-lab.test",
+        "nharper-adm@target.se-lab.test",
+        "msilva@target.se-lab.test"
+    ],
+    "note": "This fragment is auto-published by the monitoring agent for the status page widget. Do not link publicly."
+}

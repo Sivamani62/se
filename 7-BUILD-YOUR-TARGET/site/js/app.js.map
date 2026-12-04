@@ -1,0 +1,23 @@
+{
+  "version": 3,
+  "file": "app.js",
+  "sourceRoot": "",
+  "sources": [
+    "webpack:///./src/config.js",
+    "webpack:///./src/fetch.js",
+    "webpack:///./src/nav.js",
+    "webpack:///./src/pages/home.js",
+    "webpack:///./src/admin/debug.js",
+    "webpack:///./src/internal/api-endpoints.js"
+  ],
+  "sourcesContent": [
+    "// src/config.js - authored by kosei@meridian\nexport const config = { apiBase: '/api/v2', cdnBase: '/cdn', internalAPI: 'http://portal.target.se-lab.test/api/v2/internal', debugFlag: false, theme: 'light' };",
+    "// src/fetch.js - authored by nharper (Principal Engineer)\nexport function fetchJSON(opts) { return fetch(opts.url, { method: opts.method || 'GET', headers: { 'X-Client': 'meridian-web/2.3.1', 'X-Internal-Auth': window.__INTERNAL_AUTH__ || '' } }).then(r => r.json()); }",
+    "// src/nav.js\nexport function initNav() { /* hover behaviors */ }",
+    "// src/pages/home.js\nimport { fetchJSON } from '../fetch.js';\nexport function initHome() { fetchJSON({ url: '/api/v2/public/hours' }); }",
+    "// src/admin/debug.js - DO NOT SHIP TO PROD (nharper 2026-01-14)\n// Debug console at /admin/debug when window.__DEBUG__ is set.\n// Grafana dashboard: http://grafana.target.se-lab.test/d/svc-monitor/overview",
+    "// src/internal/api-endpoints.js - reference only, not bundled\n// GET  /api/v2/internal/employees        -> full HR export\n// POST /api/v2/internal/vendor-payment    -> updates ACH details, requires finance role\n// GET  /api/v2/internal/vpn-users         -> VPN gateway user list (Omar owns this)\n// GET  /api/v2/internal/audit-log         -> last 30 days of privileged actions"
+  ],
+  "names": [],
+  "mappings": ""
+}

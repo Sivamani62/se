@@ -1,0 +1,11 @@
+$TTL 60
+@   IN SOA ns.target.se-lab.test. admin.target.se-lab.test. ( 2024010101 3600 600 86400 60 )
+@           IN NS  ns.target.se-lab.test.
+ns          IN A   127.0.0.1
+@           IN A   127.0.0.1
+www         IN A   127.0.0.1
+vpn         IN A   127.0.0.1
+gitlab      IN A   127.0.0.1
+portal      IN A   127.0.0.1
+mail        IN A   127.0.0.1
+portal-admin IN A  127.0.0.1
